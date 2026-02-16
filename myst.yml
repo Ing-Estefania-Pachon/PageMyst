@@ -1,0 +1,14 @@
+version: 1
+project:
+  title: La Guía Definitiva de MyST
+  description: Una meta-guía sobre MyST Markdown, AST y Docs-as-Code.
+  authors:
+    - name: Usuario
+  keywords: [myst, markdown, docs-as-code, ast]
+  toc:
+    - file: content/index.md
+site:
+  template: book-theme
+  actions:
+    - title: Ver en GitHub
+      url: https://github.com/tu-usuario/PageMyst
