@@ -3,7 +3,7 @@ name: Deploy MyST Site
 on:
   push:
     branches:
-      - main  # Se activa cuando subes a la rama main
+      - main
 
 permissions:
   contents: write
@@ -19,15 +19,12 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install MyST CLI
-        run: npm install -g myst-cli
-
       - name: Build MyST Site
-        run: myst build
+        run: npx -y -p myst-cli myst build
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./_build/site
-
+          force_orphan: true
